@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 BonsPlans Amazon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0A0A0F; --bg2: #12121A; --bg3: #1A1A28;
+  --accent: #FF6B00; --accent2: #FF9500;
+  --green: #00E676; --red: #FF3D57;
+  --white: #F0EEE8; --gray: #6B6B7E;
+  --border: rgba(255,255,255,0.07);
+  --shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+
+/* ===== LOGIN ===== */
+#loginPage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; }
+#loginPage::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,0,0.12) 0%, transparent 70%); pointer-events: none; }
+#loginPage::after { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+
+.login-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; width: 100%; max-width: 420px; position: relative; z-index: 1; box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,107,0,0.08); animation: loginIn 0.5s ease both; }
+@keyframes loginIn { from { opacity: 0; transform: translateY(30px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.login-logo { text-align: center; margin-bottom: 36px; }
+.login-flame { font-size: 52px; display: block; margin-bottom: 14px; animation: flicker 2s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.1) rotate(3deg); } }
+.login-brand { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+.login-brand span { color: var(--accent); }
+.login-subtitle { font-size: 13px; color: var(--gray); margin-top: 6px; }
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.input-group { display: flex; flex-direction: column; gap: 6px; }
+.input-label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; font-family: 'Syne', sans-serif; }
+.input-field { padding: 14px 18px; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; color: var(--white); font-size: 15px; font-family: 'DM Sans', sans-serif; outline: none; transition: all 0.2s ease; width: 100%; }
+.input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,0,0.15); }
+.input-field::placeholder { color: var(--gray); }
+.btn-login { margin-top: 8px; padding: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; border-radius: 12px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 24px rgba(255,107,0,0.3); letter-spacing: -0.3px; }
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,107,0,0.4); }
+.btn-login:disabled { opacity: 0.6; pointer-events: none; }
+.login-error { background: rgba(255,61,87,0.1); border: 1px solid rgba(255,61,87,0.3); border-radius: 10px; padding: 12px 16px; font-size: 13px; color: var(--red); text-align: center; display: none; }
+.login-footer { text-align: center; margin-top: 24px; font-size: 12px; color: var(--gray); }
+
+/* ===== MAIN APP ===== */
+#mainApp { display: none; }
+.header { position: sticky; top: 0; z-index: 100; background: rgba(10,10,15,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+.header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-flame { font-size: 24px; animation: flicker 2s ease-in-out infinite; }
+.logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
+.logo-text span { color: var(--accent); }
+.header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.live-badge { display: flex; align-items: center; gap: 6px; background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 500; color: var(--green); font-family: 'Syne', sans-serif; }
+.live-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+.user-badge { display: flex; align-items: center; gap: 8px; background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px 5px 6px; }
+.user-avatar { width: 28px; height: 28px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; font-family: 'Syne', sans-serif; color: #fff; }
+.user-name { font-size: 13px; font-weight: 500; }
+.btn-logout { background: none; border: 1px solid var(--border); color: var(--gray); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.btn-logout:hover { border-color: var(--red); color: var(--red); }
+.last-update { font-size: 12px; color: var(--gray); }
+
+.hero { max-width: 1400px; margin: 0 auto; padding: 48px 24px 32px; text-align: center; }
+.hero-tag { display: inline-block; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; border: 1px solid rgba(255,107,0,0.3); padding: 6px 16px; border-radius: 20px; background: rgba(255,107,0,0.05); }
+.hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 72px); font-weight: 800; line-height: 1.0; letter-spacing: -2px; margin-bottom: 16px; }
+.hero h1 .highlight { color: var(--accent); }
+.hero p { font-size: 16px; color: var(--gray); max-width: 480px; margin: 0 auto 40px; line-height: 1.6; }
+.btn-refresh { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; border-radius: 16px; padding: 18px 40px; font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 40px rgba(255,107,0,0.3), 0 8px 30px rgba(0,0,0,0.4); letter-spacing: -0.3px; }
+.btn-refresh:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(255,107,0,0.5); }
+.btn-refresh.loading { pointer-events: none; opacity: 0.8; }
+.btn-icon { font-size: 22px; }
+.btn-refresh.loading .btn-icon { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.stats { max-width: 1400px; margin: 0 auto 32px; padding: 0 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.stat-pill { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 20px; text-align: center; min-width: 130px; }
+.stat-pill .num { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--accent); display: block; line-height: 1.1; }
+.stat-pill .lbl { font-size: 12px; color: var(--gray); display: block; margin-top: 2px; }
+
+.filters { max-width: 1400px; margin: 0 auto 28px; padding: 0 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.filter-btn { padding: 8px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg2); color: var(--gray); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.filter-btn:hover { border-color: var(--accent); color: var(--white); }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filter-sep { flex: 1; }
+.sort-select { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg2); color: var(--white); font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; outline: none; }
+
+.grid-wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px 80px; }
+.deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.deal-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; position: relative; animation: cardIn 0.4s ease both; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.deal-card:hover { border-color: rgba(255,107,0,0.4); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+.card-img { width: 100%; height: 200px; background: var(--bg3); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.card-img img { max-width: 80%; max-height: 80%; object-fit: contain; transition: transform 0.4s ease; }
+.deal-card:hover .card-img img { transform: scale(1.06); }
+.discount-badge { position: absolute; top: 12px; left: 12px; background: var(--red); color: #fff; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+.hot-badge { position: absolute; top: 12px; right: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 11px; font-weight: 700; font-family: 'Syne', sans-serif; padding: 4px 10px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card-body { padding: 16px; }
+.card-title { font-size: 14px; font-weight: 500; line-height: 1.4; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-prices { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.price-now { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); }
+.price-was { font-size: 14px; color: var(--gray); text-decoration: line-through; }
+.price-save { font-size: 12px; color: var(--green); font-weight: 500; margin-bottom: 12px; }
+.card-footer { display: flex; gap: 8px; }
+.btn-amazon { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; font-family: 'Syne', sans-serif; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+.btn-amazon:hover { opacity: 0.9; }
+.btn-copy { display: flex; align-items: center; justify-content: center; padding: 10px 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; color: var(--gray); cursor: pointer; transition: all 0.2s; font-size: 16px; }
+.btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+
+.state-box { text-align: center; padding: 80px 20px; color: var(--gray); }
+.state-icon { font-size: 56px; display: block; margin-bottom: 16px; }
+.state-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.state-sub { font-size: 14px; line-height: 1.6; }
+.spinner-ring { width: 48px; height: 48px; border: 3px solid var(--bg3); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px; }
+
+.toast-wrap { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.toast { padding: 12px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; color: #fff; box-shadow: var(--shadow); animation: toastIn 0.3s ease; white-space: nowrap; }
+.toast.success { background: var(--green); color: #000; }
+.toast.error { background: var(--red); }
+.toast.info { background: var(--bg3); border: 1px solid var(--border); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 640px) {
+  .login-box { padding: 36px 24px; }
+  .hero { padding: 32px 16px 24px; }
+  .btn-refresh { padding: 16px 24px; font-size: 15px; }
+  .deals-grid { grid-template-columns: 1fr; }
+  .filters, .grid-wrap, .stats { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE LOGIN ===== -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="login-flame">🔥</span>
+      <div class="login-brand">Bons<span>Plans</span></div>
+      <div class="login-subtitle">Détecteur de deals Amazon</div>
+    </div>
+    <div class="login-form">
+      <div class="input-group">
+        <label class="input-label">Identifiant</label>
+        <input type="text" class="input-field" id="inputId" placeholder="Votre ID" autocomplete="username">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Mot de passe</label>
+        <input type="password" class="input-field" id="inputMdp" placeholder="Votre mot de passe" autocomplete="current-password">
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn-login" id="btnLogin" onclick="doLogin()">Se connecter →</button>
+    </div>
+    <div class="login-footer">Accès réservé · BonsPlans Amazon</div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="mainApp">
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-flame">🔥</span>
+        <span class="logo-text">Bons<span>Plans</span></span>
+      </div>
+      <div class="header-right">
+        <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+        <div class="user-badge">
+          <div class="user-avatar" id="userAvatar">?</div>
+          <span class="user-name" id="userName">—</span>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">Déconnexion</button>
+        <span class="last-update" id="lastUpdate">Jamais mis à jour</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">Détecteur de deals Amazon</div>
+    <h1>Les vraies promos,<br><span class="highlight">avant tout le monde</span></h1>
+    <p>Scanne Amazon en temps réel et affiche uniquement les vraies baisses de prix.</p>
+    <button class="btn-refresh" id="btnRefresh" onclick="refreshDeals()">
+      <span class="btn-icon">⚡</span>
+      <span>Actualiser les deals maintenant</span>
+    </button>
+  </section>
+
+  <div class="stats">
+    <div class="stat-pill"><span class="num" id="statTotal">—</span><span class="lbl">Deals actifs</span></div>
+    <div class="stat-pill"><span class="num" id="statAvg">—</span><span class="lbl">Remise moyenne</span></div>
+    <div class="stat-pill"><span class="num" id="statBest">—</span><span class="lbl">Meilleure remise</span></div>
+    <div class="stat-pill"><span class="num" id="statTop">—</span><span class="lbl">Deals +50%</span></div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-min="0">Tous</button>
+    <button class="filter-btn" data-min="20">-20%+</button>
+    <button class="filter-btn" data-min="30">-30%+</button>
+    <button class="filter-btn" data-min="50">-50%+</button>
+    <button class="filter-btn" data-min="70">🔥 -70%+</button>
+    <div class="filter-sep"></div>
+    <select class="sort-select" id="sortSelect">
+      <option value="discount">Meilleure remise</option>
+      <option value="price-asc">Prix croissant</option>
+      <option value="price-desc">Prix décroissant</option>
+      <option value="recent">Plus récents</option>
+    </select>
+  </div>
+
+  <div class="grid-wrap">
+    <div class="deals-grid" id="dealsGrid">
+      <div class="state-box" style="grid-column:1/-1">
+        <span class="state-icon">👆</span>
+        <div class="state-title">Prête à chasser les deals ?</div>
+        <div class="state-sub">Clique sur "Actualiser" pour scanner Amazon.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+var MASTER_URL   = 'https://script.google.com/macros/s/AKfycbwwghZqB5EfeHPRrO38_z2_rbT40NzPgX4xiF7L-Yp7pxTcIlHqylHHHkLTGXilOPm-/exec';
+var GAS_URL      = 'https://script.google.com/macros/s/AKfycbyWuVElQ8DpgKjixgUlB094-64dYc5hdhAUkCpawKMIVHoXrdLtUZ6iDO9hkpHBFQJdXw/exec';
+var AFFILIATE_TAG = 'test-21';
+
+var state = { deals:[], filtered:[], minDiscount:0, sortBy:'discount', loading:false, user:null };
+
+// ===== AUTH =====
+function doLogin() {
+  var id  = document.getElementById('inputId').value.trim();
+  var mdp = document.getElementById('inputMdp').value.trim();
+  var err = document.getElementById('loginError');
+  var btn = document.getElementById('btnLogin');
+  if (!id || !mdp) { showError('Veuillez remplir tous les champs'); return; }
+  btn.disabled = true; btn.textContent = 'Connexion...'; err.style.display = 'none';
+  fetch(MASTER_URL + '?action=login&id=' + encodeURIComponent(id) + '&mdp=' + encodeURIComponent(mdp))
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.success) {
+        state.user = data;
+        sessionStorage.setItem('bpUser', JSON.stringify(data));
+        showApp();
+      } else {
+        showError(data.message || 'Identifiants incorrects');
+        btn.disabled = false; btn.textContent = 'Se connecter →';
+      }
+    })
+    .catch(function(){
+      showError('Erreur de connexion, réessayez');
+      btn.disabled = false; btn.textContent = 'Se connecter →';
+    });
+}
+
+function showError(msg) {
+  var err = document.getElementById('loginError');
+  err.textContent = msg; err.style.display = 'block';
+}
+
+function showApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('mainApp').style.display = 'block';
+  var nom = state.user.nom || state.user.id || '?';
+  document.getElementById('userName').textContent = nom;
+  document.getElementById('userAvatar').textContent = nom.charAt(0).toUpperCase();
+  loadSavedDeals();
+}
+
+function doLogout() {
+  sessionStorage.removeItem('bpUser');
+  state.user = null; state.deals = [];
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('inputId').value = '';
+  document.getElementById('inputMdp').value = '';
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('btnLogin').disabled = false;
+  document.getElementById('btnLogin').textContent = 'Se connecter →';
+}
+
+function checkSession() {
+  var saved = sessionStorage.getItem('bpUser');
+  if (saved) { try { state.user = JSON.parse(saved); showApp(); return; } catch(e){} }
+  document.getElementById('loginPage').style.display = 'flex';
+}
+
+document.getElementById('inputMdp').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+document.getElementById('inputId').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+// ===== DEALS =====
+function refreshDeals() {
+  if (state.loading) return;
+  state.loading = true;
+  var btn = document.getElementById('btnRefresh');
+  btn.classList.add('loading');
+  btn.querySelector('span:last-child').textContent = ' Scan en cours...';
+  showLoading();
+  toast('Scan Amazon en cours... (30-40 sec)', 'info');
+
+  var timeoutId = setTimeout(function(){
+    state.loading = false;
+    btn.classList.remove('loading');
+    btn.querySelector('span:last-child').textContent = ' Actualiser les deals maintenant';
+    toast('Timeout — chargement des deals sauvegardés', 'error');
+    loadSavedDeals();
+  }, 60000);
+
+  fetch(GAS_URL + '?action=refresh')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      clearTimeout(timeoutId);
+      if (data.status === 'success') {
+        state.deals = data.deals || [];
+        applyFilters(); updateStats(); updateLastUpdate();
+        toast('✅ ' + state.deals.length + ' deals trouvés !', 'success');
+      } else { toast('Erreur — chargement local', 'error'); loadSavedDeals(); }
+    })
+    .catch(function(){ clearTimeout(timeoutId); toast('Erreur connexion', 'error'); loadSavedDeals(); })
+    .finally(function(){
+      state.loading = false;
+      btn.classList.remove('loading');
+      btn.querySelector('span:last-child').textContent = ' Actualiser les deals maintenant';
+    });
+}
+
+function loadSavedDeals() {
+  fetch(GAS_URL + '?action=deals')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.status==='success' && data.deals && data.deals.length) {
+        state.deals = data.deals; applyFilters(); updateStats(); updateLastUpdate();
+      } else { showEmpty(); }
+    })
+    .catch(function(){ showEmpty(); });
+}
+
+function showLoading() {
+  document.getElementById('dealsGrid').innerHTML =
+    '<div class="state-box" style="grid-column:1/-1"><div class="spinner-ring"></div>' +
+    '<div class="state-title">Scan Amazon en cours...</div>' +
+    '<div class="state-sub">Détection des meilleures promos<br><small style="color:var(--gray)">Environ 30-40 secondes</small></div></div>';
+}
+
+function showEmpty() {
+  document.getElementById('dealsGrid').innerHTML =
+    '<div class="state-box" style="grid-column:1/-1"><span class="state-icon">👆</span>' +
+    '<div class="state-title">Prête à chasser les deals ?</div>' +
+    '<div class="state-sub">Clique sur "Actualiser" pour scanner Amazon.</div></div>';
+}
+
+function applyFilters() {
+  var d = state.deals.filter(function(x){ return (x.discount||0) >= state.minDiscount; });
+  switch(state.sortBy) {
+    case 'discount': d.sort(function(a,b){ return (b.discount||0)-(a.discount||0); }); break;
+    case 'price-asc': d.sort(function(a,b){ return (a.currentPrice||0)-(b.currentPrice||0); }); break;
+    case 'price-desc': d.sort(function(a,b){ return (b.currentPrice||0)-(a.currentPrice||0); }); break;
+    case 'recent': d.sort(function(a,b){ return (b.timestamp||0)-(a.timestamp||0); }); break;
+  }
+  state.filtered = d; renderDeals();
+}
+
+function renderDeals() {
+  var grid = document.getElementById('dealsGrid');
+  if (!state.filtered.length) { showEmpty(); return; }
+  var html = '';
+  state.filtered.forEach(function(deal, i){ html += cardHTML(deal, i); });
+  grid.innerHTML = html;
+}
+
+function cardHTML(deal, i) {
+  var disc = deal.discount || 0;
+  var price = deal.currentPrice ? parseFloat(deal.currentPrice).toFixed(2).replace('.',',') + ' €' : '—';
+  var oldPrice = deal.originalPrice ? parseFloat(deal.originalPrice).toFixed(2).replace('.',',') + ' €' : '';
+  var save = (deal.originalPrice && deal.currentPrice) ? (parseFloat(deal.originalPrice)-parseFloat(deal.currentPrice)).toFixed(2).replace('.',',') + ' €' : '';
+  var url = deal.url || ('https://www.amazon.fr/dp/' + deal.asin + '?tag=' + AFFILIATE_TAG);
+  var title = deal.title || ('Produit Amazon ' + deal.asin);
+  var isHot = disc >= 50;
+  var delay = (i * 0.04).toFixed(2);
+  var imgUrl = (deal.image && deal.image.indexOf('http') === 0)
+    ? deal.image
+    : 'https://images-na.ssl-images-amazon.com/images/P/' + deal.asin + '.01._SCLZZZZZZZ_.jpg';
+  var safeTitle = esc(title).replace(/'/g,'&#39;');
+  var safeUrl = esc(url);
+
+  return '<div class="deal-card" style="animation-delay:'+delay+'s">' +
+    '<div class="card-img">' +
+      '<img src="'+esc(imgUrl)+'" alt="'+esc(title)+'" loading="lazy" onerror="this.src=\'https://m.media-amazon.com/images/G/08/rainier/content-images/deals._CB485935351_.jpg\'">' +
+      '<span class="discount-badge">-'+disc+'%</span>' +
+      (isHot ? '<span class="hot-badge">🔥 HOT</span>' : '') +
+    '</div>' +
+    '<div class="card-body">' +
+      '<div class="card-title">'+esc(title)+'</div>' +
+      '<div class="card-prices"><span class="price-now">'+price+'</span>'+(oldPrice?'<span class="price-was">'+oldPrice+'</span>':'')+'</div>' +
+      (save ? '<div class="price-save">Vous économisez '+save+'</div>' : '') +
+      '<div class="card-footer">' +
+        '<a href="'+safeUrl+'" target="_blank" rel="noopener" class="btn-amazon">Voir le deal →</a>' +
+        '<button class="btn-copy" onclick="copyDeal(\''+deal.asin+'\',\''+safeTitle+'\','+disc+',\''+price+'\',\''+safeUrl+'\')" title="Copier le post">📋</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function copyDeal(asin, title, discount, price, url) {
+  var text = '🔥 BON PLAN AMAZON !\n\n📦 ' + title + '\n💰 ' + price + ' (-' + discount + '%)\n\n👉 ' + url + '\n\n#BonPlan #Amazon #Promo';
+  navigator.clipboard.writeText(text)
+    .then(function(){ toast('📋 Post copié ! Prêt à partager', 'success'); })
+    .catch(function(){
+      var ta = document.createElement('textarea'); ta.value = text;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      toast('📋 Post copié !', 'success');
+    });
+}
+
+function updateStats() {
+  var d = state.deals; if (!d.length) return;
+  document.getElementById('statTotal').textContent = d.length;
+  var avg = Math.round(d.reduce(function(s,x){return s+(x.discount||0);},0)/d.length);
+  document.getElementById('statAvg').textContent = avg + '%';
+  var best = Math.max.apply(null, d.map(function(x){return x.discount||0;}));
+  document.getElementById('statBest').textContent = best + '%';
+  document.getElementById('statTop').textContent = d.filter(function(x){return (x.discount||0)>=50;}).length;
+}
+
+function updateLastUpdate() {
+  var now = new Date();
+  document.getElementById('lastUpdate').textContent = 'Mis à jour à ' + now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(msg, type) {
+  var wrap = document.getElementById('toastWrap');
+  var t = document.createElement('div'); t.className = 'toast '+(type||'info'); t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(function(){ t.style.opacity='0'; t.style.transition='0.3s'; setTimeout(function(){t.remove();},300); }, 4000);
+}
+
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active'); state.minDiscount = parseInt(btn.getAttribute('data-min'))||0; applyFilters();
+  });
+});
+
+document.getElementById('sortSelect').addEventListener('change', function(){ state.sortBy = this.value; applyFilters(); });
+
+checkSession();
+</script>
+</body>
+</html>
